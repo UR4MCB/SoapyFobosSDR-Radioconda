@@ -1,0 +1,81 @@
+{% set name = "soapysdr-module-fobos" %}
+{% set version = "1.4.6" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  # Build from the repository root when the recipe is invoked as:
+  #   conda build packaging/conda -c conda-forge
+  path: ../..
+
+build:
+  number: 2
+  # Windows/Radioconda package draft. Linux/macOS packaging should be enabled only
+  # after local validation of udev handling, install paths and runtime discovery.
+  skip: true  # [not win]
+  string: win_radioconda_2
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - cmake
+    - ninja
+    - pkg-config
+  host:
+    # Locked by packaging/conda/conda_build_config.yaml to Python 3.12 for the
+    # currently validated Radioconda baseline.
+    - python
+    - soapysdr >=0.8,<0.9
+    - libusb >=1.0,<2.0
+    - ucrt
+  run:
+    # Core runtime only. GNU Radio/PyQt/NumPy are intentionally not mandatory
+    # dependencies of the SoapySDR hardware module.
+    - python >=3.12,<3.13
+    - soapysdr >=0.8,<0.9
+    - libusb >=1.0,<2.0
+    - ucrt
+    - vc14_runtime
+  run_constrained:
+    # Optional assets installed by this package can use these packages when the
+    # user already has them from Radioconda/GNU Radio.
+    - gnuradio >=3.10
+    - numpy
+    - pyqt >=5,<6
+
+test:
+  commands:
+    - SoapySDRUtil --info
+    - SoapySDRUtil --info | findstr /C:"FobosSDRSupport.dll"
+    - SoapySDRUtil --info | findstr /C:"Available factories"
+    - SoapySDRUtil --info | findstr /C:"fobos"
+    - if not exist "%PREFIX%\\Library\\share\\gnuradio\\grc\\blocks\\rigexpert_fobos_source.block.yml" exit 1
+    - if not exist "%PREFIX%\\Library\\share\\gnuradio\\grc\\blocks\\rigexpert_fobos_source_lvga.block.yml" exit 1
+    - if not exist "%PREFIX%\\Library\\share\\SoapyFobosSDR\\examples\\fobos_fm_spectrum.grc" exit 1
+    - if not exist "%PREFIX%\\Library\\share\\SoapyFobosSDR\\tools\\fobos_soapy_smoketest.py" exit 1
+    - if not exist "%PREFIX%\\Library\\share\\SoapyFobosSDR\\docs\\SoapyFobosSDRPackageVersion.txt" exit 1
+    - if not exist "%PREFIX%\\Library\\bin\\fobos.dll" exit 1
+    - if not exist "%PREFIX%\\Library\\bin\\fobos_sdr.dll" exit 1
+
+about:
+  home: https://github.com/UR4MCB/SoapyFobosSDR-Radioconda
+  license: LGPL-2.1-or-later
+  license_file:
+    - LICENSE
+    - docs/THIRD_PARTY_NOTICES_EN.md
+    - third_party/libfobos-regular/LICENSE
+    - third_party/libfobos-sdr-agile/LICENSE
+  summary: RigExpert Fobos SDR SoapySDR module and GNU Radio/Radioconda integration
+  description: |
+    Windows/Radioconda packaging draft for RigExpert Fobos SDR support.
+    This polished recipe builds the bundled Regular libfobos snapshot, the bundled
+    Agile libfobos_sdr snapshot, and the SoapyFobosSDR support module. It installs
+    GNU Radio Companion block definitions, examples, diagnostics and the optional
+    Fobos Pro Console showcase, while keeping the core runtime dependencies minimal.
+
+extra:
+  recipe-maintainers:
+    - UR4MCB

@@ -208,7 +208,7 @@ int main(int argc, char** argv)
     {
         printf("arg[%d]=%s\n", i, argv[i]);
     }
-    printf("machine: x%ld\n", sizeof(void*)*8);
+    printf("machine: x%d\n", (int)(sizeof(void*) * 8));
 
     test_recorder();
 

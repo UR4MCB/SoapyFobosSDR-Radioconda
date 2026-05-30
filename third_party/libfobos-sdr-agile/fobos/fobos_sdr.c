@@ -14,7 +14,9 @@
 //  2025.10.23 - v.3.1.0 - new software DC filter
 //  2026.03.10 - v.3.3.0 - HW rev.4 support
 //==============================================================================
+#ifndef _CRT_SECURE_NO_WARNINGS
 #define _CRT_SECURE_NO_WARNINGS
+#endif
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
