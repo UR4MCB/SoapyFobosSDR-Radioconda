@@ -1,0 +1,106 @@
+id: rigexpert_fobos_source
+label: RigExpert Fobos SDR Source
+category: '[RigExpert]'
+
+flags: [python, throttle]
+
+parameters:
+  - id: backend
+    label: Backend
+    dtype: enum
+    options: [auto, regular, agile]
+    option_labels: [Auto, Regular / classic API, Agile API]
+    default: auto
+
+  - id: serial
+    label: Serial number
+    dtype: string
+    default: ''
+    hide: ${'none' if serial else 'part'}
+
+  - id: type
+    label: Output Type
+    dtype: enum
+    options: [fc32]
+    option_labels: [Complex Float32]
+    option_attributes:
+      type: [fc32]
+    hide: part
+
+  - id: samp_rate
+    label: Sample Rate (Hz)
+    dtype: float
+    default: '8e6'
+
+  - id: center_freq
+    label: Center Frequency (Hz)
+    category: RF Options
+    dtype: real
+    default: '100e6'
+
+  - id: bandwidth
+    label: Bandwidth (Hz)
+    category: RF Options
+    dtype: real
+    default: '0'
+    hide: part
+
+  - id: antenna
+    label: Antenna
+    category: RF Options
+    dtype: string
+    default: 'RX'
+    hide: part
+
+  - id: gain
+    label: Overall Gain
+    category: RF Options
+    dtype: real
+    default: '10'
+
+  - id: buf_count
+    label: Internal Buffer Count
+    category: Stream Options
+    dtype: int
+    default: '16'
+    hide: part
+
+outputs:
+  - domain: stream
+    dtype: ${ type.type }
+    multiplicity: 1
+
+templates:
+  imports: from gnuradio import soapy
+  make: |
+      None
+      dev = 'driver=fobos'
+      backend = "${backend}"
+      if backend != 'auto':
+          dev += ',backend=' + backend
+      serial = ${serial}
+      if serial:
+          dev += ',serial=' + serial
+
+      dev_args = ''
+      stream_args = 'buf_count=' + str(${buf_count})
+      tune_args = ['']
+      settings = ['']
+
+      self.${id} = soapy.source(dev, "${type}", 1, dev_args,
+                                stream_args, tune_args, settings)
+      self.${id}.set_sample_rate(0, ${samp_rate})
+      self.${id}.set_bandwidth(0, ${bandwidth})
+      self.${id}.set_antenna(0, ${antenna})
+      self.${id}.set_frequency(0, ${center_freq})
+      self.${id}.set_gain_mode(0, False)
+      self.${id}.set_gain(0, ${gain})
+
+  callbacks:
+    - set_sample_rate(0, ${samp_rate})
+    - set_bandwidth(0, ${bandwidth})
+    - set_antenna(0, ${antenna})
+    - set_frequency(0, ${center_freq})
+    - set_gain(0, ${gain})
+
+file_format: 1
