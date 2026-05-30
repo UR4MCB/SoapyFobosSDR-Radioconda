@@ -58,6 +58,12 @@ Core GNU Radio support is provided by the SoapySDR module and GRC blocks.
 
 The SoapyFobosSDR code is distributed under LGPL-2.1+ as in the upstream RigExpert SoapyFobosSDR project. Bundled third-party/source snapshots keep their original license files and notices.
 
+## Fobos Pro Console showcase
+
+![Fobos Pro Console](docs/images/fobos_pro_console_screenshot.png)
+
+Fobos Pro Console is an optional WFM receiver showcase built on top of the core SoapyFobosSDR GNU Radio/Radioconda integration. It demonstrates live RF spectrum, waterfall display, hardware LNA/VGA gain control, Low-IF anti-DC tuning, FM audio reception, and experimental RDS display.
+
 ## Windows / Radioconda quick start
 
 See:
