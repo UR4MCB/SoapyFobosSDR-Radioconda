@@ -63,7 +63,7 @@ void read_samples_callback(float *buf, uint32_t buf_length, struct fobos_sdr_dev
         else
         {
             // select the scan->wavs[channel] to write to
-            wav = scan->wavs + channel;
+            wav = scan->wavs[channel];
         }
     }
     else
@@ -330,7 +330,7 @@ int main(int argc, char** argv)
     {
         printf("arg[%d]=%s\n", i, argv[i]);
     }
-    printf("machine: x%ld\n", sizeof(void*)*8);
+    printf("machine: x%d\n", (int)(sizeof(void*) * 8));
 
     test_scanner();
 

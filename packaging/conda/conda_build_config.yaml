@@ -1,0 +1,13 @@
+# Radioconda-compatible local conda-build variant for the Windows package draft.
+# Keep this file next to meta.yaml so `conda build packaging/conda -c conda-forge`
+# does not silently select an unrelated future Python variant.
+python:
+  - 3.12
+
+target_platform:
+  - win-64
+
+c_compiler:
+  - vs2017
+cxx_compiler:
+  - vs2017

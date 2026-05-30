@@ -17,7 +17,9 @@
 //  2025.01.19 - v.2.3.2 fobos_rx_reset()
 //  2025.08.23 - v.2.4.0 DC filter improved, VGA gain fixed
 //==============================================================================
+#ifndef _CRT_SECURE_NO_WARNINGS
 #define _CRT_SECURE_NO_WARNINGS
+#endif
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
@@ -557,7 +559,7 @@ int fobos_rffc507x_set_lo_frequency_hz(struct fobos_dev_t * dev, uint64_t lo_fre
         x >>= 1;
     }
 
-    lodiv = 1 << n_lo;
+    lodiv = 1ULL << n_lo;
     fvco = lodiv * lo_freq_hz;
 
     fbkdiv = 2;
@@ -578,7 +580,7 @@ int fobos_rffc507x_set_lo_frequency_hz(struct fobos_dev_t * dev, uint64_t lo_fre
 
     p1nmsb = (tmp_n >> 13ULL) & 0xffff;
     p1nlsb = (tmp_n >> 5ULL) & 0xff;
-    uint64_t freq_hz = (fref * (tmp_n >> 5ULL) * fbkdiv) / (lodiv * (1 << 24ULL));
+    uint64_t freq_hz = (fref * (tmp_n >> 5ULL) * fbkdiv) / (lodiv * (1ULL << 24ULL));
     if (tune_freq_hz)
     {
         *tune_freq_hz = freq_hz;

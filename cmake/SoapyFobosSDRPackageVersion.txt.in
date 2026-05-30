@@ -1,0 +1,14 @@
+SoapyFobosSDR package metadata
+=============================
+
+Project version: @PROJECT_VERSION@
+SoapySDR module version: @SOAPY_SDR_MODULE_VERSION@
+Package build id: @FOBOS_PACKAGE_BUILD_ID@
+Install prefix: @CMAKE_INSTALL_PREFIX@
+Share dir: @FOBOS_SHARE_DIR@
+GRC blocks dir: @GR_FOBOS_BLOCKS_DIR@
+
+Built with CMake: @CMAKE_VERSION@
+Build type: @CMAKE_BUILD_TYPE@
+System: @CMAKE_SYSTEM_NAME@
+Compiler: @CMAKE_CXX_COMPILER_ID@ @CMAKE_CXX_COMPILER_VERSION@
