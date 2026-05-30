@@ -84,3 +84,7 @@ packaging\radioconda\install_windows_radioconda_full.bat
 - Windows/Radioconda validation is strong; Linux notes still need final verification.
 - RDS support in Fobos Pro Console is experimental and best-effort.
 - This repository is a staging/development layout and should be reviewed before official publication. See `docs/PUBLICATION_AUDIT_EN.md` and `docs/THIRD_PARTY_NOTICES_EN.md`.
+
+## Conda-forge style packaging polish
+
+The validated monolithic Windows/Radioconda recipe remains in `packaging/conda`. An experimental split-output recipe for conda-forge-style architecture is available in `packaging/conda-forge`. See `packaging/conda-forge/README_CONDA_FORGE_STYLE_EN.md` and `docs/CONDA_FORGE_STYLE_POLISH_EN.md` before using it.
