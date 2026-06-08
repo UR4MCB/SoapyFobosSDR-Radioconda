@@ -31,6 +31,7 @@ else()
 endif()
 
 include(GNUInstallDirs)
+set(LIBVER "2.4.0")
 message(>>> "CMAKE_INSTALL_LIBDIR: " ${CMAKE_INSTALL_LIBDIR})
 ########################################################################
 
@@ -207,8 +208,8 @@ STRING(REPLACE ";" " " LIBFOBOS_PC_LIBS "${LIBFOBOS_PC_LIBS}")
 
 set(prefix "${CMAKE_INSTALL_PREFIX}")
 set(exec_prefix \${prefix})
-set(includedir \${prefix}/include)
-set(libdir \${exec_prefix}/lib)
+set(includedir \${prefix}/${CMAKE_INSTALL_INCLUDEDIR})
+set(libdir \${exec_prefix}/${CMAKE_INSTALL_LIBDIR})
 
 CONFIGURE_FILE(
     ${CMAKE_CURRENT_SOURCE_DIR}/libfobos.pc.in
