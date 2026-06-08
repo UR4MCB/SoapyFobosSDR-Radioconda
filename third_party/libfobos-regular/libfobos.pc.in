@@ -4,8 +4,8 @@ libdir=@libdir@
 includedir=@includedir@
 
 Name: RigExpert Fobos SDR Library
-Description: C Utility Library
+Description: RigExpert Fobos SDR host library
 Version: @LIBVER@
-Cflags: -I${includedir}/ @LIBFOBOS_PC_CFLAGS@
+Cflags: -I${includedir} @LIBFOBOS_PC_CFLAGS@
 Libs: -L${libdir} -lfobos
-Libs.private: -lusb-1.0 @LIBFOBOS_PC_LIBS@
+Libs.private: @LIBFOBOS_PC_LIBS@ -lusb-1.0
