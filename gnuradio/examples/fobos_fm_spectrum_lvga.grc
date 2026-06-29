@@ -67,7 +67,7 @@ blocks:
 - name: lna_gain
   id: variable
   parameters:
-    comment: "Fobos LNA hardware step: 0..2. Start low to avoid overload."
+    comment: "Fobos LNA hardware step: 0..3. Start low to avoid overload."
     value: '0'
   states:
     bus_sink: false

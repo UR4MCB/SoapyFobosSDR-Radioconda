@@ -100,7 +100,7 @@ void test_recorder(void)
             double frequency = 100000000.0;   // Hz
             double samplerate = 25000000.0;   // samples per second
             unsigned int direct_sampling = 0; // 0 - RF, 1 - HF1+HF2
-            unsigned int lna_gain = 0;        // ow noise amplifier 0..2
+            unsigned int lna_gain = 0;        // low noise amplifier 0..3
             unsigned int vga_gain = 0;        // variable gain amplifier 0..15
             unsigned int clk_source = 0;      // 0 - internal clock (default); 1 - external
 

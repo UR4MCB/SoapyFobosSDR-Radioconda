@@ -149,7 +149,7 @@ void test_scanner(void)
             //double samplerate = 64000000.0;   // samples per second
             double auto_bandwidth = 0.8;      // bandwidth relative to sample rate
             unsigned int direct_sampling = 0; // 0 - RF, do not use 1 - HF1+HF2 when scanning
-            unsigned int lna_gain = 0;        // low noise amplifier 0..2
+            unsigned int lna_gain = 0;        // low noise amplifier 0..3
             unsigned int vga_gain = 0;        // variable gain amplifier 0..15
             unsigned int clk_source = 0;      // 0 - internal clock (default); 1 - external
 

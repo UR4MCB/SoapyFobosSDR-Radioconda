@@ -8,7 +8,7 @@ v1.4.5 Fobos Pro Console tune-bar alignment and raw plot-cursor cleanup:
   * adds internal low-IF offset tuning to keep the desired FM station away from zero-IF/DC
   * user frequency remains the station frequency; hardware LO is shifted by IF offset
   * fixes distortion heard when the station is exactly at the SDR center frequency
-  * keeps LNA UI mapping: hardware step 0..2 -> Soapy LNA dB values 0/16/33
+  * keeps LNA UI mapping: hardware-native LNA steps 0..3
   * keeps fixed-width frequency step buttons and aligned RF spectrum/waterfall
   * restores readable waterfall axis labels using a custom operator axis, not scientific notation
   * keeps bottom control cards at a stable fixed height so Station Info text never resizes the graph area
@@ -337,10 +337,8 @@ class FobosWfmReceiver(gr.top_block, Qt.QWidget):
         self.channel_bw_hz = max(70e3, min(180e3, float(channel_bw_hz)))
         self.enable_rds_decode = bool(enable_rds_decode)
         self.channel_transition_hz = 25e3
-        self.lna_step = int(max(0, min(2, round(float(lna_gain)))))
-        # SoapyFobosSDR currently exposes LNA as a dB-like value. Its backend maps
-        # roughly 0/16/33 dB to the three real Fobos LNA steps. The UI keeps the
-        # hardware-native operator view: LNA step 0..2.
+        self.lna_step = int(max(0, min(3, round(float(lna_gain)))))
+        # SoapyFobosSDR exposes LNA as the hardware-native step 0..3.
         self.lna_gain_db = self._lna_step_to_soapy_db(self.lna_step)
         self.vga_gain = max(0.0, min(31.0, float(vga_gain)))
         self.volume = max(0.0, min(1.0, float(volume)))
@@ -376,11 +374,10 @@ class FobosWfmReceiver(gr.top_block, Qt.QWidget):
 
     @staticmethod
     def _lna_step_to_soapy_db(step):
-        # Fobos hardware has three LNA states. The current SoapyFobosSDR gain API
-        # exposes the LNA element with a 0..33 dB range and converts it internally
-        # to hardware indices using round(value / 16) + 1.
-        mapping = [0.0, 16.0, 33.0]
-        return mapping[int(max(0, min(2, step)))]
+        # Fobos RF LNA is a discrete hardware step 0..3. Keep this helper name
+        # for compatibility with the existing code path, but return the hardware
+        # step directly for the Soapy LNA gain element.
+        return float(int(max(0, min(3, step))))
 
     def _hardware_center_hz(self):
         return self.current_freq_hz + self.if_offset_hz
@@ -834,7 +831,7 @@ class FobosWfmReceiver(gr.top_block, Qt.QWidget):
         lna_layout = Qt.QHBoxLayout(lna_box)
         lna_layout.setContentsMargins(0, 0, 0, 0)
         lna_layout.setSpacing(4)
-        for step in range(3):
+        for step in range(4):
             b = Qt.QPushButton(str(step))
             b.setCheckable(True)
             b.setObjectName("SegmentButton")
@@ -1242,7 +1239,7 @@ class FobosWfmReceiver(gr.top_block, Qt.QWidget):
         self._set_center_frequency(self.current_freq_hz + float(delta_hz), update_spin=True)
 
     def _on_lna_button_clicked(self, value):
-        self.lna_step = int(max(0, min(2, int(value))))
+        self.lna_step = int(max(0, min(3, int(value))))
         self.lna_gain_db = self._lna_step_to_soapy_db(self.lna_step)
         self._update_gain_labels()
         self.src.set_gain(0, "LNA", self.lna_gain_db)
@@ -1257,7 +1254,7 @@ class FobosWfmReceiver(gr.top_block, Qt.QWidget):
         self.src.set_gain(0, "VGA", self.vga_gain)
 
     def _update_gain_labels(self):
-        self.lna_label.setText(f"LNA: {self.lna_step} / 2")
+        self.lna_label.setText(f"LNA: {self.lna_step} / 3")
         if hasattr(self, "lna_buttons"):
             for idx, b in enumerate(self.lna_buttons):
                 b.blockSignals(True)
@@ -1349,7 +1346,7 @@ def parse_args():
                         help="Initial center frequency in Hz, e.g. 100e6")
     parser.add_argument("--rate", type=float, default=8e6,
                         help="Fobos sample rate in Hz; 8e6 is the safe default")
-    parser.add_argument("--lna", type=float, default=0.0, help="Initial LNA hardware step, 0..2")
+    parser.add_argument("--lna", type=float, default=0.0, help="Initial LNA hardware step, 0..3")
     parser.add_argument("--vga", type=float, default=10.0, help="Initial VGA gain step, 0..31")
     parser.add_argument("--volume", type=float, default=0.25, help="Initial audio volume 0..1")
     parser.add_argument("--channel-bw", type=float, default=100e3,

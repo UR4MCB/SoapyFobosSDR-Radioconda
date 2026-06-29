@@ -53,7 +53,7 @@ parameters:
     hide: part
 
   - id: lna_gain
-    label: LNA Step (0..2)
+    label: LNA Step (0..3)
     category: RF Options
     dtype: int
     default: '0'
@@ -100,9 +100,8 @@ templates:
       self.${id}.set_antenna(0, ${antenna})
       self.${id}.set_frequency(0, ${center_freq})
       self.${id}.set_gain_mode(0, False)
-      lna_step = max(0, min(2, int(${lna_gain})))
-      lna_soapy_db = [0.0, 16.0, 33.0][lna_step]
-      self.${id}.set_gain(0, 'LNA', lna_soapy_db)
+      lna_step = max(0, min(3, int(${lna_gain})))
+      self.${id}.set_gain(0, 'LNA', lna_step)
       self.${id}.set_gain(0, 'VGA', ${vga_gain})
 
   callbacks:
@@ -110,7 +109,7 @@ templates:
     - set_bandwidth(0, ${bandwidth})
     - set_antenna(0, ${antenna})
     - set_frequency(0, ${center_freq})
-    - set_gain(0, 'LNA', [0.0, 16.0, 33.0][max(0, min(2, int(${lna_gain})))])
+    - set_gain(0, 'LNA', max(0, min(3, int(${lna_gain}))))
     - set_gain(0, 'VGA', ${vga_gain})
 
 file_format: 1

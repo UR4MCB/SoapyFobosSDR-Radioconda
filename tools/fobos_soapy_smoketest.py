@@ -36,7 +36,7 @@ def parse_args():
     p.add_argument("--serial", default="", help="Optional Fobos serial number")
     p.add_argument("--freq", type=float, default=100e6, help="Center frequency in Hz")
     p.add_argument("--rate", type=float, default=8e6, help="Sample rate in samples/s")
-    p.add_argument("--lna", type=float, default=0.0, help="LNA gain, reported Soapy range is normally about 0..33")
+    p.add_argument("--lna", type=float, default=0.0, help="LNA hardware step, 0..3")
     p.add_argument("--vga", type=float, default=10.0, help="VGA gain, reported Soapy range is normally about 0..30/31")
     p.add_argument("--reads", type=int, default=50, help="Number of readStream calls")
     p.add_argument("--block", type=int, default=8192, help="Complex samples per read")

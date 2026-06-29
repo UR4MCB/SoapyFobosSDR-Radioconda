@@ -11,11 +11,11 @@ source:
   path: ../..
 
 build:
-  number: 2
+  number: 3
   # Windows/Radioconda package draft. Linux/macOS packaging should be enabled only
   # after local validation of udev handling, install paths and runtime discovery.
   skip: true  # [not win]
-  string: win_radioconda_2
+  string: win_radioconda_3
 
 requirements:
   build:

@@ -63,7 +63,7 @@ API_EXPORT int CALL_CONV fobos_rx_get_board_info(struct fobos_dev_t * dev, char 
 API_EXPORT int CALL_CONV fobos_rx_set_frequency(struct fobos_dev_t * dev, double value, double * actual);
 // set rx direct sampling mode:  0 - disabled (default),  1 - enabled
 API_EXPORT int CALL_CONV fobos_rx_set_direct_sampling(struct fobos_dev_t * dev, unsigned int enabled);
-// low noise amplifier 0..2
+// low noise amplifier 0..3
 API_EXPORT int CALL_CONV fobos_rx_set_lna_gain(struct fobos_dev_t * dev, unsigned int value);
 // variable gain amplifier 0..15
 API_EXPORT int CALL_CONV fobos_rx_set_vga_gain(struct fobos_dev_t * dev, unsigned int value);

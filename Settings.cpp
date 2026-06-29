@@ -164,7 +164,7 @@ SoapyFobosSDR::SoapyFobosSDR(const SoapySDR::Kwargs &args):
     _direct_sampling(0),
     _clock_source(0),
     _lna_gain(0),
-    _lna_gain_scale(1.0 / 16.0),
+    _lna_gain_scale(1.0),
     _vga_gain(0),
     _vga_gain_scale(1.0 / 2.0),
     _rx_bufs(nullptr),
@@ -414,8 +414,12 @@ void SoapyFobosSDR::setGain(const int direction, const size_t channel, const std
     {
         if (name == "LNA")
         {
-            this->_lna_gain = value;
-            unsigned int idx = (round(value * _lna_gain_scale)) + 1;
+            // Fobos RF LNA is a hardware-native discrete step: 0, 1, 2, 3.
+            // Do not use the old pseudo-dB mapping here: it hid
+            // hardware step 0 and limited user interfaces to only three steps.
+            double step = std::max(0.0, std::min(3.0, value));
+            this->_lna_gain = step;
+            unsigned int idx = static_cast<unsigned int>(round(step));
             if (_dev_stock)
             {
                 fobos_rx_set_lna_gain(_dev_stock, idx);
@@ -470,7 +474,7 @@ SoapySDR::Range SoapyFobosSDR::getGainRange(const int direction, const size_t ch
     {
         if (name == "LNA")
         {
-            return SoapySDR::Range(0.0, 33.0);
+            return SoapySDR::Range(0.0, 3.0);
         }
         if (name == "VGA")
         {
